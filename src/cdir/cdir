@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# cdir - create machine folder structure
+# Usage: cdir <machine_name>
+
+if [ -z "$1" ]; then
+    echo "[!] Usage: $0 <machine_name>"
+    exit 1
+fi
+
+MACHINE_NAME="$1"
+
+# Create main dir
+mkdir -p "$MACHINE_NAME" || exit 1
+
+# Subdirectories
+for sub in flags post pre loots; do
+    mkdir -p "$MACHINE_NAME/$sub"
+done
+
+# Enum subdirs
+mkdir -p "$MACHINE_NAME/enum/nmap"
+mkdir -p "$MACHINE_NAME/enum/fuzz"
+
+echo "[+] Directory structure created under: $MACHINE_NAME"
